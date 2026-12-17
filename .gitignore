@@ -1,0 +1,19 @@
+target/
+node_modules/
+dist/
+data/
+.tools/
+.env
+*.log
+
+# Environment files
+.env.*
+!.env.example
+
+# Database files
+*.mv.db
+*.trace.db
+
+# IDE files
+.idea/
+.vscode/

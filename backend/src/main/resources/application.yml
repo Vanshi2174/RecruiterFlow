@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: recruitflow-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:mysql}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/recruitflow?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:recruitflow_root_pass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 20MB
+
+recruitflow:
+  storage:
+    root: ${STORAGE_ROOT:./data}
+  linkedin:
+    session-path: ${LINKEDIN_SESSION_PATH:./data/linkedin/session.json}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-2.0-flash}
+  gmail:
+    email: ${GMAIL_EMAIL:}
+    app-password: ${GMAIL_APP_PASSWORD:}
+    admin-bcc: ${OUTREACH_ADMIN_BCC:}
+    default-cc: ${OUTREACH_DEFAULT_CC:}
+  outreach:
+    daily-limit: 30
+    delay-seconds: 3
+    default-followup-days: 7
+    default-mode: TEST
+  cors:
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000
