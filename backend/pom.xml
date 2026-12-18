@@ -18,8 +18,8 @@
     <description>Recruitment &amp; Outreach Automation System built with Java, Spring Boot, MySQL, Gemini AI, Playwright, Apache POI, and PDFBox</description>
 
     <properties>
-        <java.version>25</java.version>
-        <maven.compiler.release>25</maven.compiler.release>
+        <java.version>21</java.version>
+        <maven.compiler.release>21</maven.compiler.release>
         <poi.version>5.3.0</poi.version>
         <pdfbox.version>3.0.3</pdfbox.version>
         <playwright.version>1.49.0</playwright.version>
